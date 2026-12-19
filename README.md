@@ -7,16 +7,16 @@ A horizontally scalable URL shortening service designed for **~40 creates/sec an
 
 ## Table of contents
 
-- [Features](https://claude.ai/new?incognito#features)
-- [Capacity estimates](https://claude.ai/new?incognito#capacity-estimates)
-- [Architecture](https://claude.ai/new?incognito#architecture)
-- [Design decisions](https://claude.ai/new?incognito#design-decisions)
-- [API](https://claude.ai/new?incognito#api)
-- [Data model](https://claude.ai/new?incognito#data-model)
-- [Failure modes and recovery](https://claude.ai/new?incognito#failure-modes-and-recovery)
-- [Load test results](https://claude.ai/new?incognito#load-test-results)
-- [Running locally](https://claude.ai/new?incognito#running-locally)
-- [Future work](https://claude.ai/new?incognito#future-work)
+- [Features](#features)
+- [Capacity estimates](#capacity-estimates)
+- [Architecture](#architecture)
+- [Design decisions](#design-decisions)
+- [API](#api)
+- [Data model](#data-model)
+- [Failure modes and recovery](#failure-modes-and-recovery)
+- [Load test results](#load-test-results)
+- [Running locally](#running-locally)
+- [Future work](#future-work)
 
 ## Features
 
