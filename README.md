@@ -147,6 +147,16 @@ The create path commits to the database before returning the short URL. This avo
 
 `short_key` is the primary key. Even if the counter were ever reset incorrectly, the database rejects a duplicate instead of silently overwriting a link.
 
+### IDs are never reclaimed
+
+Unused or retired IDs are deliberately not recycled. Reclaiming isn't needed:
+
+- The key space is 62^7 ≈ 3.5 trillion. At 100M new URLs/month (1.2B/year), that lasts roughly 2,900 years. After 5 years only about 0.17% of it is used.
+- The gaps come from crashed servers losing the unused part of a block, and from failed inserts. Even at thousands of wasted IDs per restart, the loss is negligible.
+- Reclaiming would add real complexity: tracking which IDs are free, a free-list that must itself be durable and concurrency-safe, and a way to tell "never used" from "used and deleted".
+
+Reusing keys is also risky. Old links shared in emails, documents or QR codes could silently start pointing to a different destination, which is a phishing vector, and analytics for the old and new links would get mixed together. Expiry is therefore handled as a cleanup of rows, not of IDs: a scheduled job deletes or archives expired rows, and the key is retired permanently.
+
 ## API
 
 ### Create a short URL
